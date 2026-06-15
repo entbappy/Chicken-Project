@@ -1,9 +1,16 @@
-FROM python:3.11
+FROM python:3.8-slim
 
-RUN apt update -y && apt install awscli -y
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
 WORKDIR /app
 
-COPY . /app
-RUN pip install -r requirements.txt
+COPY requirements.txt .
 
-CMD ["python3", "app.py"]
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 10000
+
+CMD ["python", "app.py"]
